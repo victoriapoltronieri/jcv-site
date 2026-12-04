@@ -336,8 +336,15 @@ export default function Home() {
                             </div>
 
                             <div>
-                                <Link to="/projetos">Projetos e Ações</Link>
+                                <Link to="/projetos">
+                                    Projetos e Ações
+                                </Link>
+
+                                <Link to="/parceiros">
+                                    Parceiros
+                                </Link>
                             </div>
+
                         </div>
 
                         <div className="footer__contact">

@@ -1,23 +1,38 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import {
+  Link,
+  NavLink,
+  useLocation,
+} from "react-router-dom";
+
 import "../styles/components/Header.css";
+
 import mainLogo from "../assets/logo/logo-principal-horizontal.svg";
+
+import { mainNavigation } from "../data/navigation";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+
   const location = useLocation();
 
-  const closeMenu = () => {
+  function closeMenu() {
     setMenuOpen(false);
-  };
+    setDropdownOpen(false);
+  }
 
-  const isActive = (path) => {
-    return location.pathname === path;
-  };
+  function isDropdownActive(children = []) {
+    return children.some(
+      (item) => location.pathname === item.path
+    );
+  }
 
   return (
     <header className="header">
       <div className="container header__inner">
+        {/* LOGO */}
+
         <Link
           to="/"
           className="brand"
@@ -30,54 +45,88 @@ export default function Header() {
           />
         </Link>
 
-        <nav className={`nav ${menuOpen ? "nav--open" : ""}`}>
-          <Link
-            to="/"
-            className={isActive("/") ? "nav__active" : ""}
-            onClick={closeMenu}
-          >
-            Início
-          </Link>
+        {/* NAVEGAÇÃO */}
 
-          <Link
-            to="/missao"
-            className={isActive("/missao") ? "nav__active" : ""}
-            onClick={closeMenu}
-          >
-            Missão
-          </Link>
+        <nav
+          className={`nav ${menuOpen ? "nav--open" : ""}`}
+          aria-label="Navegação principal"
+        >
+          {mainNavigation.map((item) => {
+            /* ITEM COM DROPDOWN */
 
-          <Link
-            to="/projetos"
-            className={isActive("/projetos") ? "nav__active" : ""}
-            onClick={closeMenu}
-          >
-            Projetos e Ações
-          </Link>
+            if (item.children) {
+              const active = isDropdownActive(item.children);
 
-          <Link
-            to="/colabore"
-            className={isActive("/colabore") ? "nav__active" : ""}
-            onClick={closeMenu}
-          >
-            Colabore
-          </Link>
+              return (
+                <div
+                  key={item.label}
+                  className={`nav-dropdown ${
+                    dropdownOpen
+                      ? "nav-dropdown--open"
+                      : ""
+                  }`}
+                >
+                  <button
+                    type="button"
+                    className={`nav-dropdown__trigger ${
+                      active ? "nav__active" : ""
+                    }`}
+                    aria-expanded={dropdownOpen}
+                    aria-haspopup="true"
+                    onClick={() =>
+                      setDropdownOpen(
+                        (current) => !current
+                      )
+                    }
+                  >
+                    <span>{item.label}</span>
 
-          <Link
-            to="/transparencia"
-            className={isActive("/transparencia") ? "nav__active" : ""}
-            onClick={closeMenu}
-          >
-            Transparência
-          </Link>
+                    <span
+                      className="nav-dropdown__arrow"
+                      aria-hidden="true"
+                    >
+                      ▾
+                    </span>
+                  </button>
 
-          <Link
-            to="/contato"
-            className={isActive("/contato") ? "nav__active" : ""}
-            onClick={closeMenu}
-          >
-            Contato
-          </Link>
+                  <div className="nav-dropdown__menu">
+                    {item.children.map((child) => (
+                      <NavLink
+                        key={child.path}
+                        to={child.path}
+                        className={({ isActive }) =>
+                          isActive
+                            ? "nav-dropdown__link nav-dropdown__link--active"
+                            : "nav-dropdown__link"
+                        }
+                        onClick={closeMenu}
+                      >
+                        {child.label}
+                      </NavLink>
+                    ))}
+                  </div>
+                </div>
+              );
+            }
+
+            /* ITEM NORMAL */
+
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                end={item.end}
+                className={({ isActive }) =>
+                  isActive ? "nav__active" : undefined
+                }
+                onClick={closeMenu}
+              >
+                {item.label}
+              </NavLink>
+            );
+          })}
+
+          {/* INSTAGRAM */}
 
           <a
             href="https://www.instagram.com/ongjcv/"
@@ -88,6 +137,8 @@ export default function Header() {
             Instagram
           </a>
 
+          {/* DOAÇÃO MOBILE */}
+
           <Link
             to="/colabore"
             className="mobile-donate"
@@ -97,6 +148,8 @@ export default function Header() {
           </Link>
         </nav>
 
+        {/* DOAÇÃO DESKTOP */}
+
         <Link
           to="/colabore"
           className="button button--solid header__donate"
@@ -104,12 +157,24 @@ export default function Header() {
           Doar agora
         </Link>
 
+        {/* MENU MOBILE */}
+
         <button
           type="button"
-          className={`menu-toggle ${menuOpen ? "menu-toggle--open" : ""}`}
-          aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+          className={`menu-toggle ${
+            menuOpen ? "menu-toggle--open" : ""
+          }`}
+          aria-label={
+            menuOpen ? "Fechar menu" : "Abrir menu"
+          }
           aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((current) => !current)}
+          onClick={() => {
+            setMenuOpen((current) => !current);
+
+            if (menuOpen) {
+              setDropdownOpen(false);
+            }
+          }}
         >
           <span />
           <span />
