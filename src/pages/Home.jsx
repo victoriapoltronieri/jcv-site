@@ -176,7 +176,7 @@ export default function Home() {
                             </p>
 
                             <a
-                                href="https://www.youtube.com/watch?v=LOt1l717DtE"
+                                href="https://youtu.be/aBs3ZFpxEPE"
                                 target="_blank"
                                 rel="noreferrer"
                                 className="button button--outline"
