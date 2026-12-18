@@ -176,7 +176,7 @@ export default function Home() {
                             </p>
 
                             <a
-                                href="https://www.youtube.com/watch?v=aBs3ZFpxEPE&t=1s"
+                                href="https://www.youtube.com/watch?v=aBs3ZFpxEPE&t"
                                 target="_blank"
                                 rel="noreferrer"
                                 className="button button--outline"
@@ -188,7 +188,7 @@ export default function Home() {
 
                         <div className="documentary-section__video">
                             <iframe
-                                src="https://www.youtube.com/embed/LOt1l717DtE"
+                                src="https://www.youtube.com/watch?v=aBs3ZFpxEPE&t"
                                 title="Documentário Jardins Cultivando Vidas"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 allowFullScreen
